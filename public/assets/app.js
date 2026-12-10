@@ -106,7 +106,7 @@ const NAV_COMPANY = [
   ['Компания'], ['/balance', 'Баланс', 'wallet', null, 'balance'], ['/templates', 'Шаблоны документов', 'doc'], ['/integrations', 'Интеграции и API', 'plug', null, 'settings'], ['/team', 'Команда', 'people'], ['/audit', 'Журнал действий', 'search', null, 'audit'], ['/settings', 'Настройки', 'gear'],
 ];
 const NAV_ADMIN = [
-  ['Оператор'], ['/admin', 'Обзор', 'home'], ['/admin/leads', 'Заявки с сайта', 'bell'], ['/admin/outstaff', 'Подбор персонала', 'people'], ['/admin/companies', 'Компании', 'users'], ['/admin/invoices', 'Счета и поступления', 'wallet'],
+  ['Администратор'], ['/admin', 'Обзор', 'home'], ['/admin/leads', 'Заявки с сайта', 'bell'], ['/admin/outstaff', 'Подбор персонала', 'people'], ['/admin/companies', 'Компании', 'users'], ['/admin/invoices', 'Счета и поступления', 'wallet'],
   ['Система'], ['/admin/messages', 'Письма и SMS', 'doc'], ['/admin/jobs', 'Очередь задач', 'task'], ['/admin/audit', 'Журнал действий', 'search'],
 ];
 const NAV_CONTRACTOR = [
@@ -122,11 +122,11 @@ function layout(title, content, actions = '') {
       <a class="logo" href="/"><i></i>${esc(brand)}</a>
       ${nav.map((n) => n.length === 1 ? `<div class="grp">${n[0]}</div>` : `<a class="nl ${cur === n[0] ? 'on' : ''}" href="#${n[0]}">${IC[n[2]]}${n[1]}${n[3] && BADGES[n[3]] ? `<span class="badge">${BADGES[n[3]]}</span>` : ''}</a>`).join('')}
       <a class="nl ${cur === '/notifications' ? 'on' : ''}" href="#/notifications" style="margin-top:12px">${IC.bell}Уведомления${ME.unread ? `<span class="badge">${ME.unread}</span>` : ''}</a>
-      <div class="me"><b>${esc(ME.name || ME.email)}</b>${esc(ME.company ? ME.company.name + ' · ' + ({ owner: 'владелец', accountant: 'бухгалтер', manager: 'менеджер' }[ME.team_role] || '') : ME.role === 'admin' ? 'Оператор' : 'Исполнитель')}<br>${ME.role === 'company' ? '<a href="#/security" style="color:#9FB0C0">Безопасность</a> · ' : ''}<a href="#" id="logout" style="color:#9FB0C0">Выйти</a></div>
+      <div class="me"><b>${esc(ME.name || ME.email)}</b>${esc(ME.company ? ME.company.name + ' · ' + ({ owner: 'владелец', accountant: 'бухгалтер', manager: 'менеджер' }[ME.team_role] || '') : ME.role === 'admin' ? 'Администратор' : 'Исполнитель')}<br>${ME.role === 'company' ? '<a href="#/security" style="color:#9FB0C0">Безопасность</a> · ' : ''}<a href="#" id="logout" style="color:#9FB0C0">Выйти</a></div>
     </aside>
     <div class="main">
       <div class="topbar"><button class="mob-btn" onclick="document.getElementById('side').classList.toggle('open')">☰</button><h1>${title}</h1>${actions}</div>
-      <div class="page" id="page">${!ME.email_verified ? `<div class="risk-item warn" style="align-items:center;margin-bottom:14px">✉️ <span style="flex:1">Подтвердите email ${esc(ME.email)} — так вы сможете восстановить доступ.</span><button class="btn btn-ghost btn-sm" id="verifyReq">Отправить письмо</button></div>` : ''}${ME.company && ME.company.blocked ? '<div class="risk-item block" style="margin-bottom:14px">Компания заблокирована оператором. Операции недоступны, обратитесь в поддержку.</div>' : ''}${content}</div>
+      <div class="page" id="page">${!ME.email_verified ? `<div class="risk-item warn" style="align-items:center;margin-bottom:14px">✉️ <span style="flex:1">Подтвердите email ${esc(ME.email)} — так вы сможете восстановить доступ.</span><button class="btn btn-ghost btn-sm" id="verifyReq">Отправить письмо</button></div>` : ''}${ME.company && ME.company.blocked ? '<div class="risk-item block" style="margin-bottom:14px">Компания заблокирована администратором платформы. Операции недоступны, обратитесь в поддержку.</div>' : ''}${content}</div>
     </div></div>`;
   if ($('#verifyReq')) $('#verifyReq').onclick = async (e) => { try { const r = await api('/api/auth/email/verify-request', {}); toast('Письмо отправлено'); if (r.demo_link) modal(`<h3>Демо-режим</h3><p>Ссылка из письма:</p><a class="btn btn-primary" href="${r.demo_link}" data-close>Подтвердить email</a>`); } catch (err) { fail(err); } };
   $('#logout').onclick = async (e) => { e.preventDefault(); await api('/api/auth/logout', {}); ME = null; location.href = '/'; };
@@ -150,7 +150,7 @@ on('/login', async (_, qy) => {
     <button class="btn btn-primary btn-lg" style="width:100%">Войти</button></form>
     <p class="small" style="margin-top:12px"><a href="#/forgot">Забыли пароль?</a></p>
     <div class="card" style="margin-top:20px;padding:16px"><b class="small">Демо-доступ</b>
-      <div class="row wrap" style="margin-top:8px"><button class="btn btn-ghost btn-sm" data-demo="demo@samoletpay.ru">Компания (владелец)</button><button class="btn btn-ghost btn-sm" data-demo="buh@samoletpay.ru">Бухгалтер</button><button class="btn btn-ghost btn-sm" data-demo="manager@samoletpay.ru">Менеджер</button><button class="btn btn-ghost btn-sm" data-demo="ivan@samoletpay.ru">Исполнитель</button><button class="btn btn-ghost btn-sm" data-demo="admin@samoletpay.ru" data-pass="admin1234">Оператор</button></div></div>`);
+      <div class="row wrap" style="margin-top:8px"><button class="btn btn-ghost btn-sm" data-demo="demo@samoletpay.ru">Компания (владелец)</button><button class="btn btn-ghost btn-sm" data-demo="buh@samoletpay.ru">Бухгалтер</button><button class="btn btn-ghost btn-sm" data-demo="manager@samoletpay.ru">Менеджер</button><button class="btn btn-ghost btn-sm" data-demo="ivan@samoletpay.ru">Исполнитель</button><button class="btn btn-ghost btn-sm" data-demo="admin@samoletpay.ru" data-pass="admin1234">Администратор</button></div></div>`);
   const f = $('#f');
   const done = async () => { ME = await api('/api/me'); location.hash = HOME(); };
   const go = async (email, password) => {
@@ -887,11 +887,11 @@ on('/profile', async () => {
 });
 
 /* =========================================================
-   ОПЕРАТОР ПЛАТФОРМЫ
+   АДМИНИСТРАТОР ПЛАТФОРМЫ
    ========================================================= */
 on('/admin', async () => {
   const o = await api('/api/admin/overview');
-  layout('Оператор платформы', `<div class="kpis">
+  layout('Администратор платформы', `<div class="kpis">
     <div class="kpi ink"><span>Выплачено в этом месяце</span><b>${money(o.paidMonth)}</b><small>выручка ${money(o.revenueMonth)}</small></div>
     <div class="kpi"><span>Компании</span><b>${o.companies}</b><small>${o.contractors} исполнителей</small></div>
     <div class="kpi"><span>Новые заявки</span><b>${o.newLeads}</b><small><a href="#/admin/leads">Открыть</a></small></div>

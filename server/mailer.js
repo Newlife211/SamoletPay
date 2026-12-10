@@ -4,7 +4,7 @@
  * и отправляется фоновой задачей через провайдера:
  *   SMS:   SMS_PROVIDER=smsru  + SMSRU_API_ID           (https://sms.ru)
  *   Email: EMAIL_PROVIDER=unisender + UNISENDER_API_KEY + EMAIL_FROM  (Unisender Go)
- * По умолчанию провайдер «log»: сообщение остаётся в журнале (видно оператору).
+ * По умолчанию провайдер «log»: сообщение остаётся в журнале (видно администратору платформы).
  */
 const { q } = require('./db');
 

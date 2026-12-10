@@ -1,4 +1,4 @@
-// E2E №2: безопасность, роли, КЭДО, шаблоны, PDF, кабинет оператора. Запуск: node tests/e2e2.js shots
+// E2E №2: безопасность, роли, КЭДО, шаблоны, PDF, кабинет администратора. Запуск: node tests/e2e2.js shots
 const { chromium } = require(process.env.PW || 'playwright');
 const fs = require('fs');
 const S = require('../server/security');
@@ -78,16 +78,16 @@ fs.mkdirSync(OUT, { recursive: true });
   /* --- журнал --- */
   await o.goto(BASE + '/app#/audit'); await o.waitForSelector('text=Подписание документов'); await shot(o, '77-audit'); step('журнал действий');
 
-  /* --- пополнение через оператора --- */
+  /* --- пополнение через администратора --- */
   const inv = await apiAs(o, '/api/invoices', { amount: 50000 });
   const a = await mk(); await login(a, 'admin@samoletpay.ru', 'admin1234'); await a.waitForSelector('.kpis'); await shot(a, '80-admin');
-  await a.goto(BASE + '/app#/admin/invoices'); await a.waitForSelector(`[data-c="${inv.json.id}"]`); await a.click(`[data-c="${inv.json.id}"]`); await a.waitForSelector('text=Баланс компании пополнен'); step('оператор подтвердил поступление');
+  await a.goto(BASE + '/app#/admin/invoices'); await a.waitForSelector(`[data-c="${inv.json.id}"]`); await a.click(`[data-c="${inv.json.id}"]`); await a.waitForSelector('text=Баланс компании пополнен'); step('администратор подтвердил поступление');
   await a.goto(BASE + '/app#/admin/outstaff'); await a.waitForSelector('[data-add]'); await shot(a, '81-admin-outstaff'); await a.click('[data-add]');
   await a.fill('#cf [name=full_name]', 'Кандидат Складов'); await a.fill('#cf [name=inn]', '500100732259'); await a.fill('#cf [name=card]', '2200000000000004'); await a.fill('#cf [name=phone]', '+79991234567');
-  await a.click('#cf button.btn-primary'); await a.waitForSelector('text=1 из 5'); step('оператор добавил кандидата в компанию');
+  await a.click('#cf button.btn-primary'); await a.waitForSelector('text=1 из 5'); step('администратор добавил кандидата в компанию');
   await a.goto(BASE + '/app#/admin/messages'); await a.waitForSelector('text=код подписи'); await shot(a, '82-admin-messages'); step('журнал SMS и писем');
   await a.goto(BASE + '/app#/admin/leads'); await a.waitForSelector('[data-l]'); await a.goto(BASE + '/app#/admin/jobs'); await a.waitForSelector('.card');
-  const forb = await apiAs(o, '/api/admin/overview'); if (forb.status !== 403) errors.push('компания получила доступ к API оператора');
+  const forb = await apiAs(o, '/api/admin/overview'); if (forb.status !== 403) errors.push('компания получила доступ к API администратора');
 
   /* --- Open API: идемпотентность --- */
   const key = (await apiAs(o, '/api/integrations/keys', { title: 'e2e' })).json.key;

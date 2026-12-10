@@ -53,7 +53,7 @@ sudo apt-get update && sudo apt-get install -y git && git clone https://github.c
 | Компания (владелец) | demo@samoletpay.ru |
 | Бухгалтер / менеджер | buh@samoletpay.ru / manager@samoletpay.ru |
 | Исполнитель | ivan@samoletpay.ru |
-| Оператор платформы | admin@samoletpay.ru / `admin1234` |
+| Администратор платформы | admin@samoletpay.ru / `admin1234` |
 
 ## Полезно знать
 

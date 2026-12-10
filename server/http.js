@@ -106,7 +106,7 @@ async function dispatch(req, res, url) {
     if (r.perm && !S.can(ctx.user, r.perm)) throw httpError(403, `Недостаточно прав (роль «${S.ROLE_NAMES[ctx.user.team_role] || ctx.user.team_role}»)`);
     if (req.method !== 'GET' && !r.allowBlocked) {
       const c = q.get('SELECT blocked FROM companies WHERE id=?', ctx.user.company_id);
-      if (c && c.blocked) throw httpError(403, 'Компания заблокирована оператором. Обратитесь в поддержку.');
+      if (c && c.blocked) throw httpError(403, 'Компания заблокирована администратором платформы. Обратитесь в поддержку.');
     }
   }
   ctx.body = req.method === 'GET' ? {} : await readBody(req);

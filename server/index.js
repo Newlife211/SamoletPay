@@ -72,6 +72,7 @@ const server = http.createServer(async (req, res) => {
 
 function start() {
   if (!q.get('SELECT id FROM users LIMIT 1') && process.env.SEED !== '0') require('./seed').seed();
+  q.run(`UPDATE users SET name='Администратор платформы' WHERE role='admin' AND name='Оператор платформы'`); // переименование роли в интерфейсе
   jobs.start();
   svc.startSchedules();
   const HOST = process.env.HOST || '0.0.0.0';

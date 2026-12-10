@@ -185,7 +185,7 @@ cat <<EOF
 $( [ "$MODE" = tunnel ] && echo "  В Cloudflare у туннеля должен быть Public hostname: $DOMAIN → http://localhost:3000" )
 $( [ "$MODE" = caddy ] && echo "  HTTPS-сертификат выпустится за 1–2 минуты. Если у облака есть свой файрвол" && echo "  (Oracle Security List, GCP firewall), в нём должны быть открыты порты 80 и 443" )
 $( [ -n "$SITE_PASS" ] && echo "  Вход на стенд: логин любой (например tester), пароль $SITE_PASS" )
-$( [ $PROD -eq 0 ] && printf '%s\n' "  Демо-доступы (пароль demo1234): demo@samoletpay.ru — компания, buh@ — бухгалтер," "  manager@ — менеджер, ivan@samoletpay.ru — исполнитель; admin@samoletpay.ru / admin1234 — оператор" )
+$( [ $PROD -eq 0 ] && printf '%s\n' "  Демо-доступы (пароль demo1234): demo@samoletpay.ru — компания, buh@ — бухгалтер," "  manager@ — менеджер, ivan@samoletpay.ru — исполнитель; admin@samoletpay.ru / admin1234 — администратор" )
 
   Логи:        journalctl -u samoletpay -f
   Перезапуск:  sudo systemctl restart samoletpay

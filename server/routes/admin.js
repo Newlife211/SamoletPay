@@ -1,5 +1,5 @@
 'use strict';
-/* Кабинет оператора платформы: заявки, подбор, компании, счета, сообщения, очередь задач */
+/* Кабинет администратора платформы: заявки, подбор, компании, счета, сообщения, очередь задач */
 const { q } = require('../db');
 const L = require('../logic');
 const S = require('../security');
@@ -34,7 +34,7 @@ R.put('/api/admin/outstaff/:id', 'admin', async (ctx) => {
   S.audit(ctx, 'admin.outstaff', 'outstaff:' + o.id, ctx.body);
   return { ok: true };
 });
-// оператор добавляет подобранного кандидата прямо в компанию-заказчика и отправляет договор
+// администратор добавляет подобранного кандидата прямо в компанию-заказчика и отправляет договор
 R.post('/api/admin/outstaff/:id/candidates', 'admin', async (ctx) => {
   const o = q.get('SELECT * FROM outstaff WHERE id=?', ctx.params.id); if (!o) throw httpError(404, 'Заявка не найдена');
   const id = svc.insertContractor(o.company_id, { ...ctx.body, specialty: ctx.body.specialty || o.role });
